@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172126">
+  <title>Heizplan</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <strong>Heizplan</strong>
+        <span>ecoNET24</span>
+      </div>
+    </div>
+    <div class="connection" id="connectionStatus">
+      <span class="status-dot"></span>
+      <span>Verbinde...</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="control-strip" aria-label="Mischer wählen">
+      <div class="mixer-tabs" id="mixerTabs" role="tablist"></div>
+      <button class="icon-button" id="refreshButton" type="button" aria-label="Neu laden" title="Neu laden">
+        <span aria-hidden="true">↻</span>
+      </button>
+    </section>
+
+    <section class="summary" id="summary" aria-live="polite"></section>
+
+    <section class="week-panel">
+      <div class="week-heading">
+        <div>
+          <p class="eyebrow">Wochenplan</p>
+          <h1 id="mixerTitle">Mischer</h1>
+        </div>
+        <button class="secondary-button" id="saveAllButton" type="button" disabled>
+          <span aria-hidden="true">✓</span>
+          <span class="button-label">Alle Änderungen</span>
+        </button>
+      </div>
+      <div class="week-list" id="weekList"></div>
+    </section>
+  </main>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

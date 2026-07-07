@@ -1,0 +1,7 @@
+.browser-profile/
+captures/
+logs/
+state/
+.env
+secrets/*.txt
+!secrets/*.example

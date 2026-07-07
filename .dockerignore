@@ -1,0 +1,12 @@
+.browser-profile
+captures
+logs
+state
+secrets
+.env
+.git
+.gitignore
+tests
+docs
+README.md
+*.log

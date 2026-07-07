@@ -1,0 +1,13 @@
+{
+  "uid": "3GE9HAKZJACPZ28800080",
+  "debugPort": 9222,
+  "scheduleType": "ecomaxSchedules",
+  "scheduleDevice": "mixer1TZ",
+  "actualTemperatureField": "mixerTemp1",
+  "targetTemperatureField": "mixerSetTemp1",
+  "thresholdCelsius": 1.0,
+  "startTime": "12:00",
+  "endTime": "12:30",
+  "decisionWindowMinutes": 5,
+  "pollSeconds": 30
+}

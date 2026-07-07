@@ -1,0 +1,14 @@
+{
+  "name": "econet24-inspector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "inspect:econet24": "node tools/econet24-inspector.mjs",
+    "rule:dry": "node tools/econet24-rule.mjs --force",
+    "rule:once": "node tools/econet24-rule.mjs",
+    "rule:live": "node tools/econet24-rule.mjs --daemon --live",
+    "ui": "node server/server.mjs",
+    "test": "node --test"
+  }
+}

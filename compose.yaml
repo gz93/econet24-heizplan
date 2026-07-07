@@ -1,0 +1,51 @@
+services:
+  web:
+    build: .
+    container_name: econet24-heizplan
+    restart: unless-stopped
+    ports:
+      - "4173:4173"
+    environment:
+      ECONET24_UID: ${ECONET24_UID:-3GE9HAKZJACPZ28800080}
+      ECONET24_USERNAME_FILE: /run/secrets/econet24_username
+      ECONET24_PASSWORD_FILE: /run/secrets/econet24_password
+      ECONET24_REQUIRE_CREDENTIALS: "true"
+    secrets:
+      - econet24_username
+      - econet24_password
+    volumes:
+      - econet24_logs:/app/logs
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4173/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  scheduler:
+    build: .
+    container_name: econet24-regel
+    restart: unless-stopped
+    command: ["node", "tools/econet24-rule.mjs", "--daemon", "--live"]
+    environment:
+      ECONET24_UID: ${ECONET24_UID:-3GE9HAKZJACPZ28800080}
+      ECONET24_USERNAME_FILE: /run/secrets/econet24_username
+      ECONET24_PASSWORD_FILE: /run/secrets/econet24_password
+      ECONET24_REQUIRE_CREDENTIALS: "true"
+      TZ: Europe/Vienna
+    secrets:
+      - econet24_username
+      - econet24_password
+    volumes:
+      - econet24_logs:/app/logs
+      - econet24_state:/app/state
+
+secrets:
+  econet24_username:
+    file: ./secrets/econet24_username.txt
+  econet24_password:
+    file: ./secrets/econet24_password.txt
+
+volumes:
+  econet24_logs:
+  econet24_state:
