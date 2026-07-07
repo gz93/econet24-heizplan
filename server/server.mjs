@@ -2,12 +2,14 @@ import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isBasicAuthAuthorized, loadBasicAuth, requireBasicAuth } from "./auth.mjs";
 import { getDashboard, getTransaction, saveDay } from "./econet24-service.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = path.join(root, "public");
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || "0.0.0.0";
+const appAuth = await loadBasicAuth();
 
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
@@ -49,12 +51,16 @@ async function serveFile(response, pathname) {
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host || "localhost"}`);
   try {
-    if (request.method === "GET" && url.pathname === "/api/dashboard") {
-      json(response, 200, await getDashboard());
-      return;
-    }
     if (request.method === "GET" && url.pathname === "/health") {
       json(response, 200, { status: "ok" });
+      return;
+    }
+    if (!isBasicAuthAuthorized(request, appAuth)) {
+      requireBasicAuth(response);
+      return;
+    }
+    if (request.method === "GET" && url.pathname === "/api/dashboard") {
+      json(response, 200, await getDashboard());
       return;
     }
     const saveMatch = url.pathname.match(/^\/api\/schedules\/(mixer[12]TZ)\/days\/([0-6])$/);
